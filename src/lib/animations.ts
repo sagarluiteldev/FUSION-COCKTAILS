@@ -12,7 +12,10 @@ export function setThemeAccent(bg: string, deepInk = "#08484a"): void {
   document.documentElement.style.setProperty("--accent-deep", deepInk);
 }
 
-export function initPageAnimations(path: string): void {
+export function initPageAnimations(
+  path: string,
+  isInitialBoot = false
+): void {
   cleanupPageAnimations();
 
   if (path.startsWith("/menu/")) {
@@ -24,6 +27,8 @@ export function initPageAnimations(path: string): void {
   }
 
   activeContext = gsap.context(() => {
+    initHeroOpeningReveal(path, isInitialBoot);
+
     if (path === "/") {
       initHeroDrinkPour();
       initTickers();
@@ -38,6 +43,189 @@ export function initPageAnimations(path: string): void {
   });
 
   ScrollTrigger.refresh();
+}
+
+function initHeroOpeningReveal(path: string, isInitialBoot: boolean): void {
+  const prefersReducedMotion = window.matchMedia?.(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if (prefersReducedMotion) return;
+
+  if (isInitialBoot) {
+    const navItems = gsap.utils.toArray<HTMLElement>(
+      ".nav-logo-pill, .nav-links-pill, .mobile-menu-toggle"
+    );
+    if (navItems.length > 0) {
+      gsap.from(navItems, {
+        y: -16,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.07,
+        ease: "expo.out",
+        clearProps: "transform,opacity",
+      });
+    }
+  }
+
+  if (path === "/") {
+    // Desktop hero image: slow, luxurious ease-out settle
+    const leadLayer = document.querySelector<HTMLElement>(
+      '.fcp-layer[data-layer-idx="0"]'
+    );
+    if (leadLayer) {
+      gsap.fromTo(
+        leadLayer,
+        { scale: 1.15, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 2.15,
+          ease: "expo.out",
+          clearProps: "transform,opacity",
+        }
+      );
+    }
+
+    // Desktop masked line-by-line slide-up reveals (matching Lagoon's masked scroll reveal)
+    const desktopMaskedLines = gsap.utils.toArray<HTMLElement>(
+      ".fcp-left .text-reveal-line"
+    );
+    if (desktopMaskedLines.length > 0) {
+      gsap.fromTo(
+        desktopMaskedLines,
+        { yPercent: 115 },
+        {
+          yPercent: 0,
+          duration: 0.85,
+          stagger: 0.08,
+          delay: 0.04,
+          ease: "expo.out",
+          clearProps: "transform",
+        }
+      );
+    }
+
+    const desktopActionsAndTabs = gsap.utils.toArray<HTMLElement>(
+      ".fcp-actions, .fcp-index"
+    );
+    if (desktopActionsAndTabs.length > 0) {
+      gsap.from(desktopActionsAndTabs, {
+        y: 16,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.14,
+        delay: 0.18,
+        ease: "expo.out",
+        clearProps: "transform,opacity",
+      });
+    }
+
+    // Mobile hero image: slow ease-out settle
+    const mobileImg = document.querySelector<HTMLElement>(
+      ".mobile-hero-photo img"
+    );
+    if (mobileImg) {
+      gsap.fromTo(
+        mobileImg,
+        { scale: 1.14, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 2.0,
+          ease: "expo.out",
+          clearProps: "transform,opacity",
+        }
+      );
+    }
+
+    // Mobile masked slide-up reveals (eyebrow + LAGOON title)
+    const mobileMaskedLines = gsap.utils.toArray<HTMLElement>(
+      ".mobile-hero .text-reveal-line"
+    );
+    if (mobileMaskedLines.length > 0) {
+      gsap.fromTo(
+        mobileMaskedLines,
+        { yPercent: 115 },
+        {
+          yPercent: 0,
+          duration: 0.8,
+          stagger: 0.08,
+          delay: 0.06,
+          ease: "expo.out",
+          clearProps: "transform",
+        }
+      );
+    }
+
+    const mobileSecondary = gsap.utils.toArray<HTMLElement>(
+      ".mobile-hero-ing-row, .mobile-hero-h1, .mobile-hero-body .hero-cta-row"
+    );
+    if (mobileSecondary.length > 0) {
+      gsap.from(mobileSecondary, {
+        y: 16,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.07,
+        delay: 0.18,
+        ease: "expo.out",
+        clearProps: "transform,opacity",
+      });
+    }
+    return;
+  }
+
+  // Subpage hero titles (masked slide-up) + slow ease-out on drink detail image
+  const subpageDisplayHeading = document.querySelector<HTMLElement>(
+    ".page-head .display-h1, .drink-detail-left .display-h1"
+  );
+  if (subpageDisplayHeading) {
+    gsap.fromTo(
+      subpageDisplayHeading,
+      {
+        yPercent: 100,
+        clipPath: "inset(0% 0% 100% 0%)",
+      },
+      {
+        yPercent: 0,
+        clipPath: "inset(-6% 0% -14% 0%)",
+        duration: 0.85,
+        ease: "expo.out",
+        clearProps: "transform,clipPath",
+      }
+    );
+  }
+
+  const subpageCopy = gsap.utils.toArray<HTMLElement>(
+    ".page-head > .inner > :not(.display-h1), .drink-detail-left > :not(.display-h1)"
+  );
+  if (subpageCopy.length > 0) {
+    gsap.from(subpageCopy, {
+      y: 16,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.055,
+      delay: 0.08,
+      ease: "expo.out",
+      clearProps: "transform,opacity",
+    });
+  }
+
+  const detailImg = document.querySelector<HTMLElement>(
+    ".drink-detail-right img"
+  );
+  if (detailImg) {
+    gsap.fromTo(
+      detailImg,
+      { scale: 1.14, opacity: 0 },
+      {
+        scale: 1,
+        opacity: 1,
+        duration: 2.0,
+        ease: "expo.out",
+        clearProps: "transform,opacity",
+      }
+    );
+  }
 }
 
 export function cleanupPageAnimations(): void {
@@ -114,7 +302,28 @@ function initHeroDrinkPour(): void {
     });
   };
 
-  applyDrinkState(0);
+  setThemeAccent(firstDrink.bg, firstDrink.deepInk);
+
+  const prefersReducedMotion = window.matchMedia?.(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  const animateInitialLagoon = !prefersReducedMotion && window.scrollY <= 10;
+  let scrollSyncReady = !animateInitialLagoon;
+
+  if (animateInitialLagoon) {
+    wrapper.classList.add("is-opening");
+    gsap.delayedCall(0.03, () => {
+      scrollSyncReady = true;
+      if (currentIdx === -1) {
+        applyDrinkState(0);
+      }
+    });
+    gsap.delayedCall(1.1, () => {
+      wrapper.classList.remove("is-opening");
+    });
+  } else {
+    applyDrinkState(0);
+  }
 
   const mm = gsap.matchMedia();
 
@@ -130,6 +339,8 @@ function initHeroDrinkPour(): void {
           total - 1,
           Math.floor(self.progress * total)
         );
+        if (!scrollSyncReady && activeIdx === 0) return;
+        scrollSyncReady = true;
         applyDrinkState(activeIdx);
       },
       onLeave: () => {
@@ -162,6 +373,7 @@ function initHeroDrinkPour(): void {
     });
 
     return () => {
+      wrapper.classList.remove("is-opening");
       st.kill();
       handlers.forEach(({ btn, fn }) => btn.removeEventListener("click", fn));
     };
@@ -256,6 +468,30 @@ function initParallaxElements(): void {
 }
 
 function initRevealAnimations(): void {
+  gsap.utils
+    .toArray<HTMLElement>(".section .display-h2, .footer-heading")
+    .forEach((heading) => {
+      gsap.fromTo(
+        heading,
+        {
+          yPercent: 95,
+          clipPath: "inset(0% 0% 100% 0%)",
+        },
+        {
+          yPercent: 0,
+          clipPath: "inset(-6% 0% -14% 0%)",
+          duration: 0.85,
+          ease: "expo.out",
+          clearProps: "transform,clipPath",
+          scrollTrigger: {
+            trigger: heading,
+            start: "top 90%",
+            once: true,
+          },
+        }
+      );
+    });
+
   gsap.utils.toArray<HTMLElement>(".drink-card").forEach((card, i) => {
     gsap.from(card, {
       y: 34,

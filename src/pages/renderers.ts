@@ -385,7 +385,12 @@ export function renderHomePage(): string {
         <div class="fcp-left">
           <div class="fcp-top">
             <h1 class="fcp-h1">
-              Fusion cocktails, small plates and late nights in the heart of town.
+              <span class="text-reveal-mask">
+                <span class="text-reveal-line">Fusion cocktails, small plates and</span>
+              </span>
+              <span class="text-reveal-mask">
+                <span class="text-reveal-line">late nights in the heart of town.</span>
+              </span>
             </h1>
             <div class="fcp-actions">
               <a href="/reservations" class="btn-ink fcp-cta" data-link>
@@ -397,16 +402,18 @@ export function renderHomePage(): string {
           </div>
 
           <div class="fcp-bottom">
-            <div class="fcp-eye mono-label">
-              <span class="fcp-dot" id="heroAccentDot"></span>
-              <span class="fcp-counter" id="heroCounter">SIGNATURE 01 / 0${SIGNATURE_DRINKS.length}</span>
-              <span class="fcp-spirit" id="heroSpirit">${firstDrink.spiritLabel.toUpperCase()}</span>
+            <div class="text-reveal-mask">
+              <div class="fcp-eye mono-label text-reveal-line">
+                <span class="fcp-dot" id="heroAccentDot"></span>
+                <span class="fcp-counter" id="heroCounter">SIGNATURE 01 / 0${SIGNATURE_DRINKS.length}</span>
+                <span class="fcp-spirit" id="heroSpirit">${firstDrink.spiritLabel.toUpperCase()}</span>
+              </div>
             </div>
 
             <div class="fcp-names" id="heroNamesStack" aria-live="polite">
               ${SIGNATURE_DRINKS.map(
                 (drink, idx) => `
-                <div class="fcp-name ${idx === 0 ? "on" : ""}" data-name-idx="${idx}">
+                <div class="fcp-name" data-name-idx="${idx}">
                   ${drink.name}
                 </div>
               `
@@ -416,7 +423,7 @@ export function renderHomePage(): string {
             <div class="fcp-metas" id="heroMetaStack">
               ${SIGNATURE_DRINKS.map(
                 (drink, idx) => `
-                <div class="fcp-meta ${idx === 0 ? "on" : ""}" data-meta-idx="${idx}">
+                <div class="fcp-meta" data-meta-idx="${idx}">
                   <span>${drink.ingredients}</span>
                   <span class="fcp-price">${drink.price}</span>
                   <a href="/menu/${drink.slug}" class="fcp-more" data-link>View drink</a>
@@ -430,7 +437,7 @@ export function renderHomePage(): string {
                 (drink, idx) => `
                 <button
                   type="button"
-                  class="fcp-tab ${idx === 0 ? "on" : ""}"
+                  class="fcp-tab"
                   data-tab-index="${idx}"
                   aria-pressed="${idx === 0}"
                 >
@@ -452,12 +459,16 @@ export function renderHomePage(): string {
           </div>
           <div class="mobile-hero-body">
             <div class="mobile-hero-signature">
-              <div class="hero-eyebrow mono-label">
-                <span class="hero-dot" style="background:${firstDrink.deepInk}"></span>
-                <span>SIGNATURE 01 / 05</span>
-                <span>${firstDrink.spiritLabel.toUpperCase()}</span>
+              <div class="text-reveal-mask">
+                <div class="hero-eyebrow mono-label text-reveal-line">
+                  <span class="hero-dot" style="background:${firstDrink.deepInk}"></span>
+                  <span>SIGNATURE 01 / 05</span>
+                  <span>${firstDrink.spiritLabel.toUpperCase()}</span>
+                </div>
               </div>
-              <a href="/menu/${firstDrink.slug}" class="display-h1 mobile-hero-drink-title" data-link>${firstDrink.name}</a>
+              <div class="text-reveal-mask">
+                <a href="/menu/${firstDrink.slug}" class="display-h1 mobile-hero-drink-title text-reveal-line" data-link>${firstDrink.name}</a>
+              </div>
               <div class="mobile-hero-ing-row">
                 <span>${firstDrink.ingredients}</span>
                 <span class="hero-price-pill mono-label">${firstDrink.price}</span>

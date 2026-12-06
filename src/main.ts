@@ -32,7 +32,11 @@ function resolveTitle(path: string): string {
   return PAGE_TITLES[path] || "Fusion Cocktails · Cocktail bar and lounge";
 }
 
-function renderRoute(fullUrl: string, pushHistory = true): void {
+function renderRoute(
+  fullUrl: string,
+  pushHistory = true,
+  isInitialBoot = false
+): void {
   const parsed = new URL(fullUrl, window.location.origin);
   const path = parsed.pathname.replace(/\/+$/, "") || "/";
   const hash = parsed.hash;
@@ -76,7 +80,7 @@ function renderRoute(fullUrl: string, pushHistory = true): void {
 
   bindMobileDrawer();
   initSmoothScroll();
-  initPageAnimations(path);
+  initPageAnimations(path, isInitialBoot);
 
   if (hash) {
     requestAnimationFrame(() => {
@@ -154,4 +158,4 @@ window.addEventListener("popstate", () => {
   renderRoute(window.location.pathname + window.location.hash, false);
 });
 
-renderRoute(window.location.pathname + window.location.hash, false);
+renderRoute(window.location.pathname + window.location.hash, false, true);
